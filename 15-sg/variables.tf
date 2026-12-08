@@ -36,7 +36,7 @@ variable "node_sg_tags" {
     }
 }
 
-variable "ingress_sg_tags" {
+variable "ingress_alb_sg_tags" {
     default = {
         Resource = "Security Group"
         Component = "Ingress"

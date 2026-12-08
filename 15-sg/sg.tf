@@ -39,7 +39,7 @@ module "ingress_alb_sg" {
     sg_name = "ingress-alb"
     vpc_id = data.aws_ssm_parameter.vpc_id.value
     common_tags = var.common_tags
-    sg_tags = var.ingress_sg_tags
+    sg_tags = var.ingress_alb_sg_tags
 }
 
 module "eks_control_plane_sg" {
@@ -50,7 +50,7 @@ module "eks_control_plane_sg" {
     sg_name = "eks-control-plane"
     vpc_id = data.aws_ssm_parameter.vpc_id.value
     common_tags = var.common_tags
-    sg_tags = var.web_alb_sg_tags 
+    sg_tags = var.eks_control_plane_sg_tags
 }
 
 #Mysql allowing Bastion to connect through SSH protocol
