@@ -103,6 +103,16 @@ resource "aws_security_group_rule" "eks_control_plane_node" {
   security_group_id = module.eks_control_plane_sg.sg_id
 }
 
+#Control_Plane allowing 443 connection to Bastion
+resource "aws_security_group_rule" "eks_control_plane_bastion" {
+  type              = "ingress"
+  from_port         = 443
+  to_port           = 443
+  protocol          = "tcp"
+  cidr_blocks       = module.bastion_sg.sg_id
+  security_group_id = module.eks_control_plane_sg.sg_id
+}
+
 #Node allowing all connections to Control_Plane
 resource "aws_security_group_rule" "node_eks_control_plane" {
   type              = "ingress"
