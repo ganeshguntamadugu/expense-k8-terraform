@@ -99,7 +99,7 @@ resource "aws_security_group_rule" "eks_control_plane_node" {
   from_port         = 0
   to_port           = 0
   protocol          = "-1"
-  cidr_blocks       = module.node_sg.sg_id
+  source_security_group_id = module.node_sg.sg_id
   security_group_id = module.eks_control_plane_sg.sg_id
 }
 
@@ -109,7 +109,7 @@ resource "aws_security_group_rule" "eks_control_plane_bastion" {
   from_port         = 443
   to_port           = 443
   protocol          = "tcp"
-  cidr_blocks       = module.bastion_sg.sg_id
+  source_security_group_id = module.bastion_sg.sg_id
   security_group_id = module.eks_control_plane_sg.sg_id
 }
 
@@ -119,7 +119,7 @@ resource "aws_security_group_rule" "node_eks_control_plane" {
   from_port         = 0
   to_port           = 0
   protocol          = "-1"
-  cidr_blocks       = module.eks_control_plane_sg.sg_id
+  source_security_group_id = module.eks_control_plane_sg.sg_id
   security_group_id = module.node_sg.sg_id
 }
 

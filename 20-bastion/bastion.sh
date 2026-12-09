@@ -10,6 +10,9 @@ G="\e[32m"
 Y="\e[33m"
 N="\e[0m"
 
+ARCH=amd64
+PLATFORM=$(uname -s)_$ARCH
+
 VALIDATE(){
    if [ $1 -ne 0 ]
    then
@@ -28,8 +31,6 @@ else
     echo "You are super user."
 fi
 
-
-
 #------------------------------------------------------------------------------------------------------
 
 # docker installation
@@ -39,7 +40,6 @@ dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-co
 systemctl start docker
 systemctl enable docker
 usermod -aG docker ec2-user
-echo "Logout and Login again"
 VALIDATE $? "Docker installation"
 
 #------------------------------------------------------------------------------------------------------
@@ -55,8 +55,6 @@ VALIDATE $? "Kubectl installation"
 
 # eksctl installation
 # for ARM systems, set ARCH to: `arm64`, `armv6` or `armv7`
-ARCH=amd64
-PLATFORM=$(uname -s)_$ARCH
 curl -sLO "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_$PLATFORM.tar.gz"
 # (Optional) Verify checksum
 # curl -sL "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_checksums.txt" | grep $PLATFORM | sha256sum --check
