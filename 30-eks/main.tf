@@ -19,11 +19,21 @@ module "eks" {
   enable_cluster_creator_admin_permissions = true
 
   addons = {
-    coredns                = {most_recent = true}
-    eks-pod-identity-agent = {most_recent = true}
-    kube-proxy             = {most_recent = true}
-    vpc-cni                = {most_recent = true}
+  coredns = {
+    most_recent = true
   }
+  eks-pod-identity-agent = {
+    most_recent    = true
+    before_compute = true
+  }
+  kube-proxy = {
+    most_recent = true
+  }
+  vpc-cni = {
+    most_recent    = true
+    before_compute = true
+  }
+}
 
   vpc_id                   = data.aws_ssm_parameter.vpc_id.value
   subnet_ids               = local.private_subnet_ids
@@ -38,9 +48,9 @@ module "eks" {
   # EKS Managed Node Group(s)
   eks_managed_node_groups = {
     expense_blue = {
-      min_size      = 3
+      min_size      = 2
       max_size      = 10
-      desired_size  = 3
+      desired_size  = 2
       instance_types = ["m5.large", "m5a.large", "m4.large", "m6i.large"]
       # capacity_type = "SPOT"
       iam_role_additional_policies = {
@@ -53,11 +63,11 @@ module "eks" {
     }
 
     # expense_green = {
-    #   min_size      = 3
+    #   min_size      = 2
     #   max_size      = 10
-    #   desired_size  = 3
+    #   desired_size  = 2
     #   instance_types = ["m5.large"]
-    #   capacity_type = "SPOT"
+    #   # capacity_type = "SPOT"
     #   iam_role_additional_policies = {
     #     AmazonEBSCSIDriverPolicy          = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
     #     AmazonElasticFileSystemFullAccess = "arn:aws:iam::aws:policy/AmazonElasticFileSystemFullAccess"
