@@ -6,10 +6,11 @@ resource "aws_key_pair" "eks" {
 
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
+  version = "~> 21.0"
 
   # EKS Cluster
-  name    = "${var.project_name}-${var.environment}" #Cluster name
-  kubernetes_version = "1.31"
+  name    = "${var.project_name}-${var.environment}" # Cluster name
+  kubernetes_version = "1.35"
 
   endpoint_public_access  = true
 
@@ -18,10 +19,10 @@ module "eks" {
   enable_cluster_creator_admin_permissions = true
 
   addons = {
-    coredns                = {}
-    eks-pod-identity-agent = {}
-    kube-proxy             = {}
-    vpc-cni                = {}
+    coredns                = {most_recent = true}
+    eks-pod-identity-agent = {most_recent = true}
+    kube-proxy             = {most_recent = true}
+    vpc-cni                = {most_recent = true}
   }
 
   vpc_id                   = data.aws_ssm_parameter.vpc_id.value
@@ -40,8 +41,8 @@ module "eks" {
       min_size      = 3
       max_size      = 10
       desired_size  = 3
-      instance_types = ["m5.large"]
-      capacity_type = "SPOT"
+      instance_types = ["m5.large", "m5a.large", "m4.large", "m6i.large"]
+      # capacity_type = "SPOT"
       iam_role_additional_policies = {
         AmazonEBSCSIDriverPolicy          = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
         AmazonElasticFileSystemFullAccess = "arn:aws:iam::aws:policy/service-role/AmazonEFSCSIDriverPolicy"
