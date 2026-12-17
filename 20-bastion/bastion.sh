@@ -48,7 +48,6 @@ VALIDATE $? "Docker installation"
 curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.31.0/2024-09-12/bin/linux/amd64/kubectl
 chmod +x ./kubectl
 mv kubectl /usr/local/bin/kubectl
-kubectl version
 VALIDATE $? "Kubectl installation"
 
 #------------------------------------------------------------------------------------------------------
@@ -56,11 +55,8 @@ VALIDATE $? "Kubectl installation"
 # eksctl installation
 # for ARM systems, set ARCH to: `arm64`, `armv6` or `armv7`
 curl -sLO "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_$PLATFORM.tar.gz"
-# (Optional) Verify checksum
-# curl -sL "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_checksums.txt" | grep $PLATFORM | sha256sum --check
 tar -xzf eksctl_$PLATFORM.tar.gz -C /tmp && rm eksctl_$PLATFORM.tar.gz
 mv /tmp/eksctl /usr/local/bin
-eksctl version
 VALIDATE $? "Eksctl installation"
 
 #------------------------------------------------------------------------------------------------------
