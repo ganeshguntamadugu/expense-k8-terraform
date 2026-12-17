@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 set -e
@@ -10,8 +9,10 @@ G="\e[32m"
 Y="\e[33m"
 N="\e[0m"
 
+
 ARCH=amd64
 PLATFORM=$(uname -s)_$ARCH
+
 
 # Root user validation
 if [ "$USERID" -ne 0 ]; 
@@ -22,6 +23,7 @@ else
     echo -e "$G You are super user.$N"
 fi
 
+
 # Validation function
 VALIDATE() {
     if [ "$1" -ne 0 ]; then
@@ -31,6 +33,7 @@ VALIDATE() {
         echo -e "$2...$G SUCCESS $N"
     fi
 }
+
 
 # Docker
 echo -e "$Y Docker $N"
@@ -60,6 +63,7 @@ fi
 
 echo ""
 
+
 # eksctl
 echo -e "$Y eksctl $N"
 
@@ -80,6 +84,7 @@ fi
 
 echo ""
 
+
 # kubectl
 echo -e "$Y kubectl $N"
 
@@ -97,6 +102,7 @@ fi
 
 echo ""
 
+
 # kubens
 echo -e "$Y kubens $N"
 
@@ -108,11 +114,14 @@ else
         VALIDATE $? "kubectx clone"
     fi
 
-    ln -s /opt/kubectx/kubens /usr/local/bin/kubens
-    VALIDATE $? "kubens installation"
+    if [ ! -e /usr/local/bin/kubens ]; then
+        ln -s /opt/kubectx/kubens /usr/local/bin/kubens
+        VALIDATE $? "kubens installation"
+    fi
 fi
 
 echo ""
+
 
 # Helm
 echo -e "$Y Helm $N"
@@ -121,19 +130,30 @@ if command -v helm &>/dev/null; then
     echo "Helm is already installed. Skipping installation."
     helm version
 else
-    curl -fsSL -o /tmp/get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+    curl -fsSL -o /tmp/helm.tar.gz \
+      https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz
+
     VALIDATE $? "Helm download"
 
-    chmod 700 /tmp/get_helm.sh
+    tar -xzf /tmp/helm.tar.gz -C /tmp
+    VALIDATE $? "Helm extraction"
 
-    /tmp/get_helm.sh
+    install -m 0755 /tmp/linux-amd64/helm /usr/local/bin/helm
     VALIDATE $? "Helm installation"
 
-    helm version
+    rm -rf /tmp/helm.tar.gz /tmp/linux-amd64
+
+    export PATH="/usr/local/bin:$PATH"
+
+    command -v helm
     VALIDATE $? "Helm verification"
+
+    helm version
+    VALIDATE $? "Helm version check"
 fi
 
 echo ""
+
 
 # k9s
 echo -e "$Y k9s $N"
@@ -146,6 +166,7 @@ else
 fi
 
 echo ""
+
 
 # Apache Benchmark
 echo -e "$Y Apache Benchmark $N"
