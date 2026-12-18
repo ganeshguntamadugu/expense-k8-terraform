@@ -22,7 +22,7 @@ module "bastion_ec2_instance" {
 }
 
 
-resource "null_resource" "backend" {
+resource "null_resource" "bastion" {
   # Changes to any instance of the cluster requires re-provisioning
   triggers = {
     instance_id = module.bastion_ec2_instance.id 
