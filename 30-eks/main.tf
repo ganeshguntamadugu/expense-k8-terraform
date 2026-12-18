@@ -10,7 +10,7 @@ module "eks" {
 
   # EKS Cluster
   name    = "${var.project_name}-${var.environment}" # Cluster name
-  kubernetes_version = "1.35"
+  kubernetes_version = "1.36"
 
   endpoint_public_access  = true
 
@@ -47,7 +47,22 @@ module "eks" {
 
   # EKS Managed Node Group(s)
   eks_managed_node_groups = {
-    expense_blue = {
+    # expense_blue = {
+    #   min_size      = 2
+    #   max_size      = 10
+    #   desired_size  = 2
+    #   instance_types = ["m5.large", "m5a.large", "m4.large", "m6i.large"]
+    #   # capacity_type = "SPOT"
+    #   iam_role_additional_policies = {
+    #     AmazonEBSCSIDriverPolicy          = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
+    #     AmazonElasticFileSystemFullAccess = "arn:aws:iam::aws:policy/service-role/AmazonEFSCSIDriverPolicy"
+    #     ElasticLoadBalancingFullAccess = "arn:aws:iam::aws:policy/ElasticLoadBalancingFullAccess"
+    #   }
+    #   # EKS takes AWS Linux 2 as it's OS to the nodes
+    #   key_name = aws_key_pair.eks.key_name
+    # }
+
+    expense_green = {
       min_size      = 2
       max_size      = 10
       desired_size  = 2
@@ -55,27 +70,12 @@ module "eks" {
       # capacity_type = "SPOT"
       iam_role_additional_policies = {
         AmazonEBSCSIDriverPolicy          = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
-        AmazonElasticFileSystemFullAccess = "arn:aws:iam::aws:policy/service-role/AmazonEFSCSIDriverPolicy"
+        AmazonElasticFileSystemFullAccess = "arn:aws:iam::aws:policy/AmazonElasticFileSystemFullAccess"
         ElasticLoadBalancingFullAccess = "arn:aws:iam::aws:policy/ElasticLoadBalancingFullAccess"
       }
       # EKS takes AWS Linux 2 as it's OS to the nodes
       key_name = aws_key_pair.eks.key_name
     }
-
-    # expense_green = {
-    #   min_size      = 2
-    #   max_size      = 10
-    #   desired_size  = 2
-    #   instance_types = ["m5.large"]
-    #   # capacity_type = "SPOT"
-    #   iam_role_additional_policies = {
-    #     AmazonEBSCSIDriverPolicy          = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
-    #     AmazonElasticFileSystemFullAccess = "arn:aws:iam::aws:policy/AmazonElasticFileSystemFullAccess"
-    #     ElasticLoadBalancingFullAccess = "arn:aws:iam::aws:policy/ElasticLoadBalancingFullAccess"
-    #   }
-    #   # EKS takes AWS Linux 2 as it's OS to the nodes
-    #   key_name = aws_key_pair.eks.key_name
-    # }
   }
   tags = merge(
         var.common_tags,
