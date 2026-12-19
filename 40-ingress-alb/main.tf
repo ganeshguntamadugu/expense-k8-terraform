@@ -101,7 +101,7 @@ resource "aws_lb_listener_rule" "host_based_routing" {
 # # IAM OIDC Provider
 # eksctl utils associate-iam-oidc-provider \
 #     --region us-east-1 \
-#     --cluster expense-c \
+#     --cluster expense-dev \
 #     --approve
 
 # # Policies
@@ -128,6 +128,6 @@ resource "aws_lb_listener_rule" "host_based_routing" {
 #   -n kube-system \
 #   --set clusterName=expense-dev \
 #   --set region=us-east-1 \
-#   --set vpcId=<$VPC_ID> \
+#   --set vpcId=$VPC_ID \
 #   --set serviceAccount.create=false \
 #   --set serviceAccount.name=aws-load-balancer-controller
